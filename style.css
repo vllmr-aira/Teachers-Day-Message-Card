@@ -1,0 +1,573 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            background: linear-gradient(135deg, #8b7355 0%, #a0956b 50%, #b8a882 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Scrapbook Container */
+        .scrapbook {
+            width: 800px;
+            height: 600px;
+            max-width: 95vw;
+            max-height: 90vh;
+            position: relative;
+            perspective: 1500px;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Page Styles */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 115, 85, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(160, 149, 107, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #f5f1e8 0%, #ede6d3 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            transition: transform 1.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 
+                inset 0 0 50px rgba(139, 115, 85, 0.1),
+                0 0 0 3px #8b7355,
+                0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 30% 40%, rgba(139, 115, 85, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 70% 80%, rgba(160, 149, 107, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px, 80px 80px;
+            pointer-events: none;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .page-back {
+            transform: rotateY(180deg);
+        }
+
+        .page-back.flipped {
+            transform: rotateY(0deg);
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 40px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .scrapbook-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .main-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #8b4513;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.2rem;
+            color: #5d4e37;
+            background: #fff8dc;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transform: rotate(1deg);
+        }
+
+        /* Polaroid Photo */
+        .polaroid {
+            position: absolute;
+            top: 140px;
+            right: 60px;
+            width: 180px;
+            height: 200px;
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transform: rotate(8deg);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(8deg) scale(1.05);
+        }
+
+        .polaroid-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .polaroid-caption {
+            font-family: 'Kalam', cursive;
+            text-align: center;
+            margin-top: 10px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .photo-upload {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .photo-upload:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .upload-prompt {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        .photo-lock {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .photo-lock:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .photo-locked {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .photo-locked::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+
+        /* Sticky Notes */
+        .sticky-note {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            padding: 15px;
+            font-family: 'Kalam', cursive;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            cursor: move;
+            user-select: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 0 0 0 20px;
+        }
+
+        .sticky-note:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 100;
+        }
+
+        .sticky-note.dragging {
+            z-index: 1000;
+            transform: scale(1.1) rotate(0deg) !important;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .sticky-yellow {
+            background: linear-gradient(135deg, #fff740 0%, #fff066 100%);
+            box-shadow: 0 5px 15px rgba(255, 247, 64, 0.3);
+            transform: rotate(-5deg);
+            top: 200px;
+            left: 50px;
+        }
+
+        .sticky-pink {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.3);
+            transform: rotate(3deg);
+            top: 180px;
+            left: 250px;
+        }
+
+        .sticky-blue {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            box-shadow: 0 5px 15px rgba(168, 237, 234, 0.3);
+            transform: rotate(-2deg);
+            top: 350px;
+            left: 80px;
+        }
+
+        .sticky-green {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            box-shadow: 0 5px 15px rgba(210, 153, 194, 0.3);
+            transform: rotate(4deg);
+            top: 320px;
+            left: 280px;
+        }
+
+        /* Pushpins */
+        .pushpin {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.6),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.3); }
+            to { box-shadow: 0 0 20px rgba(255, 215, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.5); }
+        }
+
+        .pushpin-red {
+            background: radial-gradient(circle, #ff6b6b 0%, #ee5a52 100%);
+            top: 190px;
+            left: 200px;
+        }
+
+        .pushpin-blue {
+            background: radial-gradient(circle, #4ecdc4 0%, #44a08d 100%);
+            top: 170px;
+            left: 400px;
+        }
+
+        .pushpin-green {
+            background: radial-gradient(circle, #95e1d3 0%, #7fb069 100%);
+            top: 340px;
+            left: 230px;
+        }
+
+        /* Washi Tape */
+        .washi-tape {
+            position: absolute;
+            height: 25px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ff6b6b,
+                #ff6b6b 10px,
+                #4ecdc4 10px,
+                #4ecdc4 20px
+            );
+            opacity: 0.8;
+            transform: rotate(-15deg);
+            top: 120px;
+            left: -20px;
+            width: 200px;
+            border-radius: 3px;
+        }
+
+        .washi-tape-2 {
+            position: absolute;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                #feca57,
+                #feca57 15px,
+                #ff9ff3 15px,
+                #ff9ff3 30px
+            );
+            opacity: 0.7;
+            transform: rotate(25deg);
+            bottom: 100px;
+            right: -30px;
+            width: 180px;
+            border-radius: 3px;
+        }
+
+        /* Doodles */
+        .doodle {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .doodle:nth-child(odd) { animation-delay: 1s; }
+        .doodle:nth-child(even) { animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .heart-doodle { top: 250px; right: 100px; color: #ff6b6b; }
+        .star-doodle { bottom: 200px; left: 150px; color: #feca57; }
+        .arrow-doodle { top: 400px; right: 200px; color: #4ecdc4; transform: rotate(45deg); }
+
+        /* Flip Button */
+        .flip-button {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #8b7355 0%, #a0956b 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .flip-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Back Page Styles */
+        .back-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .back-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #8b4513;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .back-subtitle {
+            font-family: 'Kalam', cursive;
+            font-size: 1.1rem;
+            color: #5d4e37;
+            font-style: italic;
+        }
+
+        .message-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 3px solid #8b7355;
+            max-height: 300px;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .message-container.expanded {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 25px;
+        }
+
+        .message-container.expanded::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .message-container.expanded::-webkit-scrollbar-track {
+            background: rgba(139, 115, 85, 0.1);
+            border-radius: 10px;
+        }
+
+        .message-container.expanded::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #8b7355 0%, #a0956b 100%);
+            border-radius: 10px;
+        }
+
+        .message-container.expanded::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #7a6449 0%, #8f855f 100%);
+        }
+
+        .message-text {
+            font-family: 'Kalam', cursive;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .read-more-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Kalam', cursive;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .read-more-btn:hover {
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .message-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.9));
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .message-container.expanded .message-fade {
+            opacity: 0;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+        }
+
+        .signature-name {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #8b4513;
+            font-weight: 600;
+        }
+
+        .signature-date {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Decorative elements for back page */
+        .corner-decoration {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .corner-decoration.top-left { top: 20px; left: 20px; animation-delay: 0s; }
+        .corner-decoration.top-right { top: 20px; right: 20px; animation-delay: 0.5s; }
+        .corner-decoration.bottom-left { bottom: 80px; left: 20px; animation-delay: 1s; }
+        .corner-decoration.bottom-right { bottom: 80px; right: 20px; animation-delay: 1.5s; }
+
+        /* Paper Clips */
+        .paper-clip {
+            position: absolute;
+            width: 30px;
+            height: 60px;
+            border: 3px solid #c0c0c0;
+            border-radius: 15px 15px 5px 5px;
+            background: transparent;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .paper-clip-1 { top: 50px; left: 100px; }
+        .paper-clip-2 { bottom: 150px; right: 80px; transform: rotate(-30deg); }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .scrapbook {
+                width: 95vw;
+                height: 70vh;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .polaroid {
+                width: 120px;
+                height: 140px;
+                padding: 10px 10px 25px 10px;
+                top: 60px;
+                right: 20px;
+            }
+            
+            .polaroid-image {
+                height: 80px;
+                font-size: 1.5rem;
+            }
+            
+            .sticky-note {
+                width: 100px;
+                height: 100px;
+                padding: 10px;
+                font-size: 0.8rem;
+            }
+        }

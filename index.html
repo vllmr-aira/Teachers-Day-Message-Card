@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Scrapbook - Teacher's Message Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Courier+Prime:wght@400;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="scrapbook">
+        <!-- Front Page -->
+        <div class="page" id="frontPage">
+            <div class="page-content">
+                <!-- Washi Tape -->
+                <div class="washi-tape"></div>
+                <div class="washi-tape-2"></div>
+                
+                <!-- Paper Clips -->
+                <div class="paper-clip paper-clip-1"></div>
+                <div class="paper-clip paper-clip-2"></div>
+                
+                <!-- Header -->
+                <div class="scrapbook-header">
+                    <h1 class="main-title">Dear Ma'am Daisy Jean Castillo</h1>
+                </div>
+                
+                <!-- Polaroid Photo -->
+                <div class="polaroid" id="polaroidFrame">
+                    <div class="polaroid-image" id="polaroidImage">
+                        <div class="photo-upload" id="photoUpload">
+                            <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                            <div class="upload-prompt">
+                                <div style="font-size: 2rem; margin-bottom: 5px;">📷</div>
+                                <div style="font-size: 0.8rem;">Click to add photo</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="polaroid-caption">My Amazing Teacher</div>
+                    <!-- Lock Button (hidden initially) -->
+                    <div class="photo-lock" id="photoLock" style="display: none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" id="lockIcon">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Pushpins -->
+                <div class="pushpin pushpin-red"></div>
+                <div class="pushpin pushpin-blue"></div>
+                <div class="pushpin pushpin-green"></div>
+                
+                <!-- Sticky Notes -->
+                <div class="sticky-note sticky-yellow" draggable="true">
+                    <div>Thank you for making learning fun and exciting! 🌟</div>
+                </div>
+                
+                <div class="sticky-note sticky-pink" draggable="true">
+                    <div>Your patience and kindness mean the world to me! 💕</div>
+                </div>
+                
+                <div class="sticky-note sticky-blue" draggable="true">
+                    <div>You inspire me to be my best self every day! ✨</div>
+                </div>
+                
+                <div class="sticky-note sticky-green" draggable="true">
+                    <div>Best teacher ever! Thank you for everything! 🎉</div>
+                </div>
+                
+                <!-- Doodles -->
+                <div class="doodle heart-doodle">💖</div>
+                <div class="doodle star-doodle">⭐</div>
+                <div class="doodle arrow-doodle">➤</div>
+                
+                <!-- Flip Button -->
+                <button class="flip-button" onclick="flipPage()">Flip Page →</button>
+            </div>
+        </div>
+        
+        <!-- Back Page -->
+        <div class="page page-back" id="backPage">
+            <div class="page-content">
+                <!-- Corner Decorations -->
+                <div class="corner-decoration top-left">🌟</div>
+                <div class="corner-decoration top-right">💖</div>
+                <div class="corner-decoration bottom-left">📚</div>
+                <div class="corner-decoration bottom-right">✨</div>
+                
+                <!-- Header -->
+                <div class="back-header">
+                    <h2 class="back-title">A Message from the Heart</h2>
+                    <p class="back-subtitle">With love and gratitude</p>
+                </div>
+                
+                <!-- Main Message -->
+                <div class="message-container" id="messageContainer">
+                    <p class="message-text">
+                        Dear Ma'am Daisy Jean Castillo,
+                    </p>
+                    <p class="message-text">
+                        Every room we scheduled has been my sanctuary of learning, where curiosity blooms and dreams take flight. Every lesson you teach shown me that education is about discovering the magic in everyday moments.
+                    </p>
+                    <p class="message-text">
+                        Thank you for your endless patience, your encouraging words, and for believing in me even when I doubted myself.
+                    </p>
+                    <p class="message-text">
+                        You are not just a teacher—you are a mentor, an inspiration, and a beacon of hope. Thank you for making learning an adventure I look forward to every day.
+                    </p>
+                    <p class="message-text">
+                        I remember the first day I walked into our scheduled room, nervous and uncertain. But your warm smile and welcoming words immediately put me at ease. You created an environment where I felt safe to ask questions, make mistakes, and grow.
+                    </p>
+                    <p class="message-text">
+                        Your creative teaching methods have made even the most challenging subjects enjoyable. Whether it's through programming, laboratories, or hands-on activities, you've shown me that learning can be both fun and meaningful.
+                    </p>
+                    <p class="message-text">
+                        Thank you ma'am no matter how small. Your belief in my potential has given me the confidence to reach for my dreams.
+                    </p>
+                    <p class="message-text">
+                        As I continue my educational journey, I will carry with me the lessons you've taught me, both in the classroom and in life. You have made a lasting impact on my heart and mind.
+                    </p>
+                    
+                    <div class="signature">
+                        <div class="signature-name">Aira Cheska Villamor</div>
+                    </div>
+                    
+                    <div class="message-fade" id="messageFade"></div>
+                    <button class="read-more-btn" id="readMoreBtn" onclick="toggleMessage()">Read More ↓</button>
+                </div>
+                
+                <!-- Flip Button -->
+                <button class="flip-button" onclick="flipPage()">← Back to Front</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</html>
